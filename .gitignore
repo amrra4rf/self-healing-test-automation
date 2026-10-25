@@ -5,7 +5,9 @@ __pycache__/
 
 # C extensions
 *.so
-
+# Ignore backend build folders
+backend/bin/
+backend/obj/
 # Distribution / packaging
 .Python
 build/
