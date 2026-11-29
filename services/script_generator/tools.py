@@ -5,6 +5,8 @@ import textwrap
 import json
 import contextlib
 import io
+import os
+from pathlib import Path
 page=None
 
 @tool
@@ -64,3 +66,39 @@ async def run_playwright(code: str) -> str:
     except Exception as e:
         return f"ERROR: {type(e).__name__}: {e}"
 
+
+SCREENSHOT_DIR = Path(__file__).resolve().parent / "screenshots"   # services/script_generator/screenshots
+
+
+@tool
+async def screenshot(name: str) -> str:
+    """Take a full-page screenshot and save it in the screenshots directory.
+
+    Args:
+        name: Screenshot filename, e.g. page.png
+    """
+    SCREENSHOT_DIR.mkdir(parents=True, exist_ok=True)
+    if not name.lower().endswith(".png"):
+        name += ".png"
+    path = SCREENSHOT_DIR / Path(name).name      # strip any folders the LLM might add
+    await page.screenshot(path=str(path), full_page=True)
+    return f"Screenshot saved: {path}"
+
+# @tool
+# def screenshot(name: str) -> str:
+#     """
+#     Take a full-page screenshot and save it in the screenshots directory.
+
+#     Args:
+#         name: Screenshot filename, e.g. page.png
+#     """
+
+
+#     os.makedirs("services/script_generator/screenshots", exist_ok=True)
+
+#     page.screenshot(
+#         path=f"screenshots/{name}",
+#         full_page=True
+#     )
+
+#     return f"Screenshot saved: screenshots/{name}"

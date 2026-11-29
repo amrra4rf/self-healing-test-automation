@@ -1,0 +1,6 @@
+await page.goto('https://www.saucedemo.com')
+result = {'url': page.url, 'title': await page.title()}
+# Screenshot tool called after navigation: saucedemo-login.png
+# Page inspection showed the login form and no guest-login control.
+guest = page.get_by_role('button', name='Login as guest')
+result = {'guest_button_count': await guest.count(), 'guest_button_visible': await guest.is_visible() if await guest.count() else False, 'login_button_count': await page.get_by_role('button', name='Login').count(), 'body_text': await page.locator('body').inner_text()}
