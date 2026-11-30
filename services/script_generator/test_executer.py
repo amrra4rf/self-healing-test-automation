@@ -7,9 +7,15 @@ from services.script_generator import tools
 
 import random
 
+# TEST_CASE="""
+#     Go to https://www.saucedemo.com
+#     click login as guest button and confirm login successful
+
+# """
+
 TEST_CASE="""
-    Go to https://www.saucedemo.com
-    click login as guest button and confirm login successful
+    Go to http://localhost:8000/login.html
+    click login confirm login successfull.
 
 """
 

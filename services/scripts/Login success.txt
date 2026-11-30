@@ -1,0 +1,10 @@
+await page.goto('http://localhost:8000/login.html')
+# Screenshot tool called: login-page.png
+assert page.url == 'http://localhost:8000/login.html'
+assert await page.title() == 'Login'
+await page.get_by_role('button', name='Log In').click()
+# Screenshot tool called after navigation: login-success-dashboard.png
+assert page.url == 'http://localhost:8000/dashboard.html'
+assert await page.title() == 'Dashboard'
+assert 'Welcome to the Dashboard' in await page.locator('body').inner_text()
+result = {'url': page.url, 'title': await page.title(), 'confirmation': await page.locator('body').inner_text()}
