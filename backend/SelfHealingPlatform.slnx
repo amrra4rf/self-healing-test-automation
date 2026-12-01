@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SelfHealing.Api/SelfHealing.Api.csproj" />
+    <Project Path="src/SelfHealing.Application/SelfHealing.Application.csproj" />
+    <Project Path="src/SelfHealing.Domain/SelfHealing.Domain.csproj" />
+    <Project Path="src/SelfHealing.Infrastructure/SelfHealing.Infrastructure.csproj" />
+  </Folder>
+</Solution>
