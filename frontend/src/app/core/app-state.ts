@@ -22,6 +22,7 @@ export class AppState {
 
   // The sidebar's "+ New test" bumps this; the agent page listens and resets itself
   newTestTick = signal(0);
+  lastRunId = signal<string | null>(null);
   sidebarCollapsed = signal(readCollapsed());
 
 toggleSidebar() {

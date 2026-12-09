@@ -1,5 +1,8 @@
 import { Routes } from '@angular/router';
 
+const loadDashboard = () =>
+  import('./features/dashboard/dashboard-page').then((m) => m.DashboardPage);
+
 export const routes: Routes = [
   {
     path: '',
@@ -10,11 +13,8 @@ export const routes: Routes = [
         path: 'agent',
         loadComponent: () => import('./features/agent/agent-page').then((m) => m.AgentPage),
       },
-      {
-        path: 'dashboard',
-        loadComponent: () =>
-          import('./features/dashboard/dashboard-page').then((m) => m.DashboardPage),
-      },
+      { path: 'dashboard', loadComponent: loadDashboard },
+      { path: 'dashboard/:runId', loadComponent: loadDashboard },
     ],
   },
   { path: '**', redirectTo: '' },

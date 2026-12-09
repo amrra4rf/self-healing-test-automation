@@ -1,0 +1,185 @@
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+.muted { color: var(--muted); font-size: 12px; }
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 16px;
+
+  h1 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+  p { margin: 4px 0 0; }
+
+  &__row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  &__actions { display: flex; align-items: center; gap: 8px; }
+}
+
+.badge {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+
+  &[data-state='Passed'] { background: var(--green-soft); color: var(--green); }
+  &[data-state='Failed'],
+  &[data-state='Error'] { background: var(--red-soft); color: var(--red); }
+}
+
+.btn {
+  display: inline-block;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  cursor: pointer;
+
+  &:disabled { opacity: 0.5; cursor: not-allowed; }
+  &--dark { background: #111; border-color: #111; color: #fff; }
+}
+
+.notice {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+
+  &[data-state='Passed'] { background: var(--green-soft); }
+  &[data-state='Failed'],
+  &[data-state='Error'] { background: var(--red-soft); }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+
+  &__label { color: var(--muted); font-size: 12px; }
+  &__value { margin: 2px 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+  &__sub { color: var(--muted); font-size: 12px; }
+  &__sub[data-state='Passed'] { color: var(--green); }
+  &__sub[data-state='Failed'],
+  &__sub[data-state='Error'] { color: var(--red); }
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.col { display: grid; gap: 16px; }
+
+@media (max-width: 900px) {
+  .cols { grid-template-columns: 1fr; }
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px 18px;
+
+  &__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+
+    h3 { margin: 0; font-size: 13px; font-weight: 600; }
+  }
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: start;
+
+  &__dot {
+    width: 10px;
+    height: 10px;
+    margin-top: 6px;
+    border-radius: 50%;
+    background: var(--muted);
+
+    &[data-status='Passed'] { background: var(--green); }
+    &[data-status='Failed'] { background: var(--red); }
+  }
+
+  &__title { font-weight: 500; }
+  &__result { color: var(--muted); font-size: 12px; }
+  &__error { color: var(--red); font-size: 12px; }
+}
+
+.attempt {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--bg);
+  margin-bottom: 8px;
+
+  &__top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; }
+}
+
+.tag {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.link {
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.code {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: #0f1117;
+  color: #e5e7eb;
+  font: 12px/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  overflow-x: auto;
+}
+
+.state {
+  max-width: 420px;
+  margin: 12vh auto 0;
+  text-align: center;
+
+  h2 { margin: 0 0 6px; }
+}

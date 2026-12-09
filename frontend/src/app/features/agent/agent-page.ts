@@ -2,6 +2,7 @@ import { Component, OnDestroy, computed, effect, inject, signal, untracked } fro
 import { Subscription } from 'rxjs';
 import { Outcome, RunEvent, RunStatus, StepStatus } from '../../core/models/models';
 import { RunsGateway } from '../../core/runs-gateway';
+import { RouterLink } from '@angular/router';
 
 import { AppState } from '../../core/app-state';
 
@@ -21,6 +22,7 @@ interface LiveStep {
   selector: 'app-agent-page',
   templateUrl: './agent-page.html' ,
   styleUrl: './agent-page.scss',
+  imports: [RouterLink],
 })
 export class AgentPage implements OnDestroy {
   private gateway = inject(RunsGateway);
@@ -46,6 +48,7 @@ constructor() {
   error = signal<string | null>(null);
   steps = signal<LiveStep[]>([]);
   screenshot = signal<string | null>(null);
+  runId = signal<string | null>(null);
 
   busy = computed(() => this.status() === 'Queued' || this.status() === 'Running');
   // canStart = computed(
@@ -72,9 +75,11 @@ constructor() {
       .startRun({ projectId: this.state.selectedId()!, url: this.url(), instructions: this.instructions() })
       .subscribe({
         next: (res) => {
-          this.status.set(res.status);
-          this.watch(res.runId);
-        },
+           this.status.set(res.status);
+           this.runId.set(res.runId);
+           this.state.lastRunId.set(res.runId);
+           this.watch(res.runId);
+          },
         error: () => this.error.set('Could not start the run.'),
       });
   }
@@ -91,6 +96,7 @@ constructor() {
     this.error.set(null);
     this.steps.set([]);
     this.screenshot.set(null);
+    this.runId.set(null);
   }
 
   private watch(runId: string) {

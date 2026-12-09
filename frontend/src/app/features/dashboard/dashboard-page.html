@@ -1,0 +1,144 @@
+<main class="page">
+  @if (run(); as r) {
+    <header class="head">
+      <div>
+        <div class="head__row">
+          <h1>{{ r.testCaseName }}</h1>
+          @if (r.outcome) {
+            <span class="badge" [attr.data-state]="r.outcome">{{ r.outcome }}</span>
+          }
+        </div>
+        <p class="muted">
+          Test case · last run
+          {{ r.finishedAt ? (r.finishedAt | date: 'MMM d, y, h:mm a') : 'in progress' }}
+        </p>
+      </div>
+      <div class="head__actions">
+        <button type="button" class="btn" (click)="exportJson()">Export</button>
+        <button type="button" class="btn btn--dark" disabled
+                title="Needs the backend re-run endpoint">Re-run</button>
+      </div>
+    </header>
+
+    @if (r.reason) {
+      <p class="notice" [attr.data-state]="r.outcome"><strong>Reason</strong> · {{ r.reason }}</p>
+    }
+
+    <section class="stats">
+      <div class="stat">
+        <div class="stat__label">Result</div>
+        <div class="stat__value">{{ r.outcome ?? '—' }}</div>
+        <div class="stat__sub" [attr.data-state]="r.outcome">passed: {{ r.outcome === 'Passed' }}</div>
+      </div>
+      <div class="stat">
+        <div class="stat__label">Steps</div>
+        <div class="stat__value">{{ r.summary.stepsPassed }} / {{ r.summary.stepsTotal }}</div>
+        <div class="stat__sub">
+          @if (r.summary.stepsPassed === r.summary.stepsTotal) {
+            all steps passed
+          } @else {
+            {{ r.summary.stepsTotal - r.summary.stepsPassed }} not passed
+          }
+        </div>
+      </div>
+      <div class="stat">
+        <div class="stat__label">Attempts</div>
+        <div class="stat__value">{{ r.summary.attempts }}</div>
+        <div class="stat__sub">{{ retriesPassed() }} of {{ retries().length }} retries passed</div>
+      </div>
+      <div class="stat">
+        <div class="stat__label">Script</div>
+        @if (r.script) {
+          <div class="stat__value">v{{ r.script.versionNumber }}</div>
+          <div class="stat__sub">{{ r.script.source }}</div>
+        } @else {
+          <div class="stat__value">—</div>
+        }
+      </div>
+    </section>
+
+    <div class="cols">
+      <div class="col">
+        <section class="card">
+          <div class="card__head">
+            <h3>Steps</h3>
+            <span class="muted">{{ r.summary.stepsPassed }} of {{ r.summary.stepsTotal }} passed</span>
+          </div>
+          <ul class="steps">
+            @for (s of mainSteps(); track s.stepIndex) {
+              <li class="step">
+                <span class="step__dot" [attr.data-status]="s.status"></span>
+                <div>
+                  <div class="step__title">{{ s.description }}</div>
+                  @if (s.result) { <div class="step__result">{{ s.result }}</div> }
+                  @if (s.errorMessage) { <div class="step__error">{{ s.errorMessage }}</div> }
+                </div>
+                @if (s.status) {
+                  <span class="badge" [attr.data-state]="s.status">{{ s.status }}</span>
+                }
+              </li>
+            } @empty {
+              <li class="muted">No step details for this run.</li>
+            }
+          </ul>
+        </section>
+
+        <section class="card">
+          <div class="card__head">
+            <h3>Generated script</h3>
+            @if (r.script) {
+              <div class="head__actions">
+                <span class="tag">Playwright</span>
+                <button type="button" class="link" (click)="copyScript()">
+                  {{ copied() ? 'Copied' : 'Copy' }}
+                </button>
+              </div>
+            }
+          </div>
+          @if (r.script) {
+            <pre class="code"><code>{{ r.script.text }}</code></pre>
+          } @else {
+            <p class="muted">No script saved yet.</p>
+          }
+        </section>
+      </div>
+
+      <div class="col">
+        <section class="card">
+          <div class="card__head">
+            <h3>Retry reports</h3>
+            <span class="muted">{{ retries().length }} attempts</span>
+          </div>
+          @for (a of retries(); track a.attemptNumber) {
+            <div class="attempt">
+              <div class="attempt__top">
+                <strong>Attempt {{ a.attemptNumber }}</strong>
+                @if (a.outcome) {
+                  <span class="badge" [attr.data-state]="a.outcome">{{ a.outcome }}</span>
+                }
+              </div>
+              @if (a.url) { <div class="muted">{{ a.url }}</div> }
+              @if (a.pageTitle) { <div class="muted">Title: {{ a.pageTitle }}</div> }
+            </div>
+          } @empty {
+            <p class="muted">No retries for this run.</p>
+          }
+        </section>
+      </div>
+    </div>
+  } @else if (kind() === 'empty') {
+    <div class="state">
+      <h2>No run yet</h2>
+      <p class="muted">Start a test from the Agent page and its result will show up here.</p>
+      <a class="btn" routerLink="/agent">Go to Agent</a>
+    </div>
+  } @else if (kind() === 'error') {
+    <div class="state">
+      <h2>Couldn't load this run</h2>
+      <p class="muted">Check the run id or try again.</p>
+      <a class="btn" routerLink="/agent">Go to Agent</a>
+    </div>
+  } @else {
+    <p class="muted">Loading run…</p>
+  }
+</main>

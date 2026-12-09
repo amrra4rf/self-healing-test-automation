@@ -28,10 +28,15 @@
       }
     </section>
   } @else {
-    <header class="runbar">
+    <header class="runbar" >
       <h2>{{ runTitle() }}</h2>
       <span class="badge" [attr.data-state]="statusLabel()">{{ statusLabel() }}</span>
       <span class="spacer"></span>
+      @if (runId() && !busy()) {
+           <a class="btn btn--primary" 
+           [routerLink]="['/dashboard', 
+           runId()]">View details</a>
+           }
       <button class="btn" type="button" (click)="newTest()" [disabled]="busy()">New test</button>
     </header>
 
