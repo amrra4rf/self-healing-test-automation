@@ -1,0 +1,86 @@
+<main class="page">
+  @if (!status()) {
+    <section class="hero">
+      <div class="hero__icon"><span></span></div>
+      <p class="hero__hint">
+        Describe a flow in plain English. The agent runs it and heals it when the UI changes.
+      </p>
+      <h1 class="hero__title">What do you want to test today?</h1>
+
+      <div class="prompt">
+        <input #urlInput class="prompt__url" type="url" placeholder="https://your-site.com"
+               [value]="url()" (input)="url.set(urlInput.value)">
+        <textarea #instrInput class="prompt__text" rows="3"
+                  placeholder="Log in as standard_user and verify the Products page"
+                  [value]="instructions()" (input)="instructions.set(instrInput.value)"></textarea>
+        <div class="prompt__footer">
+          <span class="chip">Quick author</span>
+          <span class="spacer"></span>
+          <span class="pill">Desktop Browser</span>
+          <button class="send" type="button" aria-label="Run test"
+                  (click)="start()" [disabled]="!canStart()">↑</button>
+        </div>
+      </div>
+
+      @if (error()) {
+        <p class="error">{{ error() }}</p>
+      }
+    </section>
+  } @else {
+    <header class="runbar">
+      <h2>{{ runTitle() }}</h2>
+      <span class="badge" [attr.data-state]="statusLabel()">{{ statusLabel() }}</span>
+      <span class="spacer"></span>
+      <button class="btn" type="button" (click)="newTest()" [disabled]="busy()">New test</button>
+    </header>
+
+    @if (reason()) {
+      <p class="notice" [attr.data-state]="outcome()">{{ reason() }}</p>
+    }
+    @if (error()) {
+      <p class="notice" data-state="Error">{{ error() }}</p>
+    }
+
+    <div class="grid">
+      <section class="card">
+        <div class="card__head">
+          <h3>Agent log</h3>
+          <span class="muted">{{ steps().length }} steps</span>
+        </div>
+
+        @if (steps().length === 0) {
+          <p class="muted">Waiting for the first step…</p>
+        }
+        <ol class="steps">
+          @for (s of steps(); track s.index) {
+            <li class="step" [attr.data-status]="s.status">
+              <span class="step__dot"></span>
+              <div>
+                <div class="step__title">{{ s.description }}</div>
+                @if (s.result) {
+                  <div class="step__result">{{ s.result }}</div>
+                }
+              </div>
+            </li>
+          }
+        </ol>
+      </section>
+
+      <section class="card">
+        <div class="card__head">
+          <h3>Browser</h3>
+          @if (busy()) {
+            <span class="live">Live</span>
+          }
+        </div>
+        <div class="browser">
+          @if (screenshot()) {
+            <img [src]="screenshot()" alt="Live view of the page under test">
+          } @else {
+            <span>Test execution appears here</span>
+          }
+        </div>
+      </section>
+    </div>
+  }
+</main>

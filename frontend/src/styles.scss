@@ -1,0 +1,27 @@
+/* You can add global styles to this file, and also import other style files */
+:root {
+  --bg: #f7f7fa;
+  --surface: #ffffff;
+  --border: #e6e7ec;
+  --text: #14151a;
+  --muted: #6b7280;
+  --accent: #6c4cf1;
+  --accent-soft: #efebff;
+  --green: #16a34a;
+  --green-soft: #e8f6ee;
+  --red: #dc2626;
+  --red-soft: #fdeceb;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgb(16 24 40 / 6%), 0 8px 24px rgb(16 24 40 / 6%);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.5 Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+button, input, textarea { font: inherit; color: inherit; }
