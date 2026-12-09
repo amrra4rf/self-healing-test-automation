@@ -1,7 +1,9 @@
-import { Component, OnDestroy, computed, inject, signal } from '@angular/core';
+import { Component, OnDestroy, computed, effect, inject, signal, untracked } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { Outcome, RunEvent, RunStatus, StepStatus } from '../../core/models/models';
 import { RunsGateway } from '../../core/runs-gateway';
+
+import { AppState } from '../../core/app-state';
 
 interface LiveStep {
   index: number;
@@ -10,8 +12,10 @@ interface LiveStep {
   result: string | null;
 }
 
-// Placeholder until the sidebar lets the user pick a project
-const DEMO_PROJECT_ID = '00000000-0000-0000-0000-000000000000';
+// // Placeholder until the sidebar lets the user pick a project
+// const DEMO_PROJECT_ID = '00000000-0000-0000-0000-000000000000';
+
+
 
 @Component({
   selector: 'app-agent-page',
@@ -21,6 +25,17 @@ const DEMO_PROJECT_ID = '00000000-0000-0000-0000-000000000000';
 export class AgentPage implements OnDestroy {
   private gateway = inject(RunsGateway);
   private sub?: Subscription;
+
+protected readonly state = inject(AppState);
+
+constructor() {
+  // "+ New test" in the sidebar resets this page
+  effect(() => {
+    this.state.newTestTick();
+    untracked(() => this.clear());
+  });
+}
+
 
   url = signal('https://www.saucedemo.com');
   instructions = signal('Log in as standard_user and verify the Products page');
@@ -33,9 +48,16 @@ export class AgentPage implements OnDestroy {
   screenshot = signal<string | null>(null);
 
   busy = computed(() => this.status() === 'Queued' || this.status() === 'Running');
+  // canStart = computed(
+  //   () => !this.busy() && this.url().trim().length > 0 && this.instructions().trim().length > 0,
+  // );
   canStart = computed(
-    () => !this.busy() && this.url().trim().length > 0 && this.instructions().trim().length > 0,
-  );
+  () =>
+    !this.busy() &&
+    this.state.selectedId() !== null &&
+    this.url().trim().length > 0 &&
+    this.instructions().trim().length > 0,
+);
   statusLabel = computed(() => this.outcome() ?? this.status() ?? '');
   runTitle = computed(() => {
     const t = this.instructions().trim();
@@ -47,7 +69,7 @@ export class AgentPage implements OnDestroy {
     this.clear();
 
     this.gateway
-      .startRun({ projectId: DEMO_PROJECT_ID, url: this.url(), instructions: this.instructions() })
+      .startRun({ projectId: this.state.selectedId()!, url: this.url(), instructions: this.instructions() })
       .subscribe({
         next: (res) => {
           this.status.set(res.status);

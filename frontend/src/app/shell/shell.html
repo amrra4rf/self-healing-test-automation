@@ -1,0 +1,52 @@
+<div class="layout" [class.collapsed]="state.sidebarCollapsed()">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand__logo"><span></span></span>
+      <span class="brand__name">TestPilot</span>
+      <button type="button" class="toggle" (click)="state.toggleSidebar()"
+              [attr.aria-label]="state.sidebarCollapsed() ? 'Expand sidebar' : 'Collapse sidebar'"
+              [attr.aria-expanded]="!state.sidebarCollapsed()">
+        {{ state.sidebarCollapsed() ? '»' : '«' }}
+      </button>
+    </div>
+
+    <a class="new-test" routerLink="/agent" title="New test" (click)="state.requestNewTest()">
+      <span class="full">+ New test</span><span class="mini">+</span>
+    </a>
+
+    <nav class="nav">
+      <a routerLink="/agent" routerLinkActive="active" title="Agent">
+        <span class="full">Agent</span><span class="mini">A</span>
+      </a>
+      <a routerLink="/dashboard" routerLinkActive="active" title="Dashboard">
+        <span class="full">Dashboard</span><span class="mini">D</span>
+      </a>
+    </nav>
+
+    <div class="section-label">Projects</div>
+    <ul class="projects">
+      @for (p of state.projects(); track p.id) {
+        <li>
+          <button type="button" class="project"
+                  [class.active]="p.id === state.selectedId()"
+                  (click)="state.select(p.id)">
+            <span>{{ p.name }}</span>
+            <span class="count">{{ p.testCount }}</span>
+          </button>
+        </li>
+      }
+    </ul>
+
+    <div class="user">
+      <span class="avatar">DU</span>
+      <div class="user__info">
+        <div class="user__name">Demo user</div>
+        <div class="muted">Credits · 1K</div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="content">
+    <router-outlet />
+  </div>
+</div>

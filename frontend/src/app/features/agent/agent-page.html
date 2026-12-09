@@ -14,8 +14,9 @@
                   placeholder="Log in as standard_user and verify the Products page"
                   [value]="instructions()" (input)="instructions.set(instrInput.value)"></textarea>
         <div class="prompt__footer">
-          <span class="chip">Quick author</span>
-          <span class="spacer"></span>
+          
+          <span class="chip">{{ state.selected()?.name ?? 'No project' }}</span>          <span class="spacer"></span>
+          
           <span class="pill">Desktop Browser</span>
           <button class="send" type="button" aria-label="Run test"
                   (click)="start()" [disabled]="!canStart()">↑</button>

@@ -51,6 +51,11 @@ export interface TestRunDto {
   script: ScriptDto | null;
   attempts: AttemptDto[];
 }
+export interface ProjectDto {
+  id: string;
+  name: string;
+  testCount: number;
+}
 
 // Live events pushed by SignalR (one object per event, camelCase fields)
 export type RunEvent =
