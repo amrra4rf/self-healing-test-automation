@@ -1,0 +1,49 @@
+routes:
+  - message_type: test_case_file
+    target: services.script_generator_and_runner
+    output_type: run_result
+    contract: null
+
+  - message_type: test_prompt
+    target: services.script_generator_and_runner
+    output_type: run_result
+    contract: null
+
+  - message_type: approved_srs_excel
+    target: services.script_generator_and_runner
+    output_type: run_result
+    contract: null
+
+  - message_type: srs_file
+    target: srs.analyzer
+    output_type: srs_review_workbook
+    contract: null
+
+  - message_type: srs_document
+    target: srs.analyzer
+    output_type: srs_review_workbook
+    contract: null
+
+
+  - message_type: run_result
+    when:
+      status: FAILED
+      failure_kind: locator_not_found
+    target: repair
+    output_type: healing_response
+    contract: run_result
+
+  - message_type: run_result
+    when:
+      status: FAILED
+      failure_kind: assertion_failed
+    target: root_cause
+    output_type: root_cause
+    contract: run_result
+
+  - message_type: run_result
+    when:
+      status: PASSED
+    target: visual_flaky
+    output_type: visual_flaky_report
+    contract: run_result
